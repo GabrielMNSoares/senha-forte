@@ -1,0 +1,30 @@
+[theme]
+base = "light"
+primaryColor = "#0F5B5E"
+backgroundColor = "#FBF6EE"
+secondaryBackgroundColor = "#F1E9DB"
+textColor = "#201D18"
+linkColor = "#0F5B5E"
+borderColor = "#7A6F5D"
+font = "sans-serif"
+headingFont = "serif"
+baseFontSize = 20
+headingFontSizes = ["34px", "28px", "22px", "20px", "18px", "17px"]
+headingFontWeights = 700
+baseRadius = "12px"
+redColor = "#A32A1A"
+redBackgroundColor = "#FCE6E0"
+redTextColor = "#7B1B10"
+yellowColor = "#8A5B00"
+yellowBackgroundColor = "#FFEDB3"
+yellowTextColor = "#4D3500"
+greenColor = "#0F5B5E"
+greenBackgroundColor = "#DCEDEA"
+greenTextColor = "#0A4548"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[server]
+headless = true
