@@ -24,11 +24,12 @@ FAQ = [
         "guia": "documentos",
     },
     {
-        "p": "Pintar de preto no Paint ou no Word esconde o CPF?",
+        "p": "Passar preto por cima no Word ou no PDF esconde o CPF?",
         "r": (
-            "Não. O retângulo preto fica por cima, mas o texto continua no arquivo — dá "
-            "para arrastar a tarja ou copiar o que está embaixo. Só apaga de verdade uma "
-            "ferramenta que remove o texto do arquivo."
+            "Depende. Em documento de texto (Word, PDF, Google Docs), não: a tarja é um "
+            "objeto por cima e o texto continua embaixo, dá para arrastar ou copiar. Em "
+            "uma foto ou imagem, sim: se você pinta por cima e salva como JPG ou PNG, o "
+            "dado some, porque imagem não guarda texto por baixo."
         ),
         "tags": "tarja preto paint word esconder cpf riscar apagar pintar retangulo censurar",
         "guia": "documentos",
@@ -75,19 +76,19 @@ FAQ = [
         "guia": "documentos",
     },
     {
-        "p": "A ferramenta guarda meus arquivos?",
+        "p": "Este site guarda alguma coisa minha?",
         "r": (
-            "Não. O arquivo é tratado durante o uso e nada fica armazenado. Não pedimos "
-            "cadastro, não pedimos login e não guardamos senha nem documento."
+            "Não. Aqui você só lê. Não pedimos cadastro, não pedimos login e não existe "
+            "lugar para enviar documento, foto ou senha — nem para nós."
         ),
-        "tags": "guarda salva armazena arquivo privacidade seguranca cadastro login conta gratis",
+        "tags": "guarda salva armazena arquivo privacidade seguranca cadastro login conta enviar",
         "guia": None,
     },
     {
         "p": "Preciso instalar alguma coisa? É pago?",
         "r": (
-            "Não precisa instalar nada e é de graça. Funciona no navegador do celular ou "
-            "do computador."
+            "Não precisa instalar nada e é de graça. É um site com guias: você lê e "
+            "aplica no seu próprio celular ou computador."
         ),
         "tags": "instalar baixar app aplicativo pago gratis preco celular computador",
         "guia": None,
@@ -97,7 +98,8 @@ FAQ = [
         "r": (
             "Pode mostrar. Fotos tiradas pelo celular costumam guardar, escondido no "
             "arquivo, o lugar exato onde foram feitas. Quem recebe consegue ver no mapa. "
-            "O guia sobre fotos está sendo escrito; a ferramenta já remove esse dado."
+            "O guia completo sobre isso está sendo escrito. Enquanto isso, vale a regra "
+            "simples: não poste foto tirada dentro de casa em anúncio de venda."
         ),
         "tags": "foto localizacao gps endereco casa mapa marketplace vender anuncio filho crianca",
         "guia": "fotos",
@@ -105,9 +107,10 @@ FAQ = [
     {
         "p": "Como saber se minha senha vazou?",
         "r": (
-            "A ferramenta consulta uma base pública de vazamentos sem receber a sua "
-            "senha — ela não sai do seu aparelho. O guia sobre senhas está sendo escrito; "
-            "o módulo já funciona."
+            "O guia completo sobre isso está sendo escrito. Enquanto isso, valem duas "
+            "regras: a senha do e-mail tem que ser diferente de todas as outras, porque "
+            "é por ele que se recupera o resto; e senha repetida em vários sites "
+            "transforma um vazamento em vários."
         ),
         "tags": "senha vazou vazamento seguranca trocar email banco hackeado invadiram",
         "guia": "senhas",

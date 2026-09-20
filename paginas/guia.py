@@ -5,8 +5,6 @@ from estilo import espaco, espaco_imagem
 
 estilo.aplicar()
 
-LINK_DOCUMENTOS = "#documentos"  # trocar pela âncora/URL real do módulo
-
 st.page_link(
     "paginas/inicio.py",
     label="Voltar para o início",
@@ -60,34 +58,43 @@ espaco_imagem(2)
 espaco_imagem(3)
 
 st.warning(
-    "Não use o retângulo preto do Paint ou do Word — o texto continua embaixo "
-    "e qualquer pessoa consegue arrastar a tarja ou copiar o que está lá.",
+    "Em Word, PDF ou Google Docs, o retângulo preto não apaga nada — ele fica "
+    "por cima e o texto continua embaixo, dá para arrastar ou copiar.",
     icon=":material/warning:",
 )
 espaco_imagem(4)
 
-# ============================= 3. FERRAMENTA ===============================
+# ====================== 3. COMO FAZER SOZINHO ==============================
 espaco(32)
 with st.container(border=True, key="ferramenta"):
-    st.header("Esconder de verdade, em 4 passos")
+    st.header("Como esconder sem programa nenhum")
+
+    st.subheader("O jeito mais seguro: cubra antes de fotografar")
     st.markdown(
-        "1. Abra o módulo **Documentos**\n"
-        "2. Selecione o arquivo PDF\n"
-        "3. Confira o que foi encontrado\n"
-        "4. Baixe o arquivo limpo e envie esse, não o original"
+        "Ponha um pedaço de papel sobre o que não foi pedido e só então tire a "
+        "foto. O dado nunca chega a existir no arquivo — não tem como alguém "
+        "recuperar depois."
     )
+
+    st.subheader("Se a foto já existe: pinte e salve como foto")
+    st.markdown(
+        "Abra no editor de fotos do próprio celular, use a caneta ou o borrão "
+        "sobre os números e salve como uma **nova** imagem. Em foto isso "
+        "funciona: a imagem não guarda texto por baixo. Depois envie a nova, "
+        "nunca a original."
+    )
+
+    st.subheader("Se é um PDF: transforme em imagem")
+    st.markdown(
+        "Tarja feita dentro do PDF ou do Word continua por cima do texto. Se "
+        "precisa esconder algo num documento desses, imprima, cubra no papel e "
+        "fotografe de novo — vira imagem, e a imagem não carrega o texto."
+    )
+
     st.success(
-        "O arquivo é tratado no seu próprio aparelho. Nada fica guardado, não "
-        "precisa criar conta e é de graça.",
-        icon=":material/lock:",
-    )
-    espaco_imagem(5)
-    espaco_imagem(6)
-    st.link_button(
-        "Esconder dados do meu documento",
-        LINK_DOCUMENTOS,
-        type="primary",
-        use_container_width=True,
+        "Regra para lembrar: o que foi coberto **antes** da foto está seguro. "
+        "O que foi coberto **depois**, dentro de um documento de texto, não.",
+        icon=":material/lightbulb:",
     )
 
 # =========================== 4. APROFUNDAMENTO =============================
@@ -138,13 +145,6 @@ with st.expander("Como saber se o pedido é golpe"):
         "vaga”, “o sistema vai fechar”.\n"
         "- Nunca mande selfie segurando o documento para quem você não conhece "
         "pessoalmente."
-    )
-
-with st.expander("Como é a ferramenta por dentro"):
-    st.markdown(
-        "Ela procura os números no texto do PDF e remove esse texto do "
-        "arquivo — não é uma tarja por cima. Depois relê o arquivo gerado para "
-        "mostrar que o dado não está mais lá."
     )
 
 # ============================== 5. FEEDBACK ================================

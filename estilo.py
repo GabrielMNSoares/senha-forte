@@ -111,10 +111,6 @@ IMAGENS = {
         "Cópia de documento com a finalidade escrita por cima: para cadastro na loja, com a data."),
     4: ("tarja_falsa.png",
         "Retângulo preto do Word sendo arrastado e revelando o CPF que continuava embaixo."),
-    5: ("tela_upload.png",
-        "Tela da ferramenta onde se escolhe o arquivo PDF."),
-    6: ("tela_resultado.png",
-        "Tela com a lista do que foi encontrado e o botão para baixar o arquivo limpo."),
 }
 
 
@@ -127,6 +123,6 @@ def espaco_imagem(n: int, descricao: str = ""):
         return
     with st.container(border=True, key=f"img-{n}"):
         st.markdown(
-            f"**IMAGEM {n} DE 6**  \n{descricao or alt}  \n"
+            f"**IMAGEM {n} DE 4**  \n{descricao or alt}  \n"
             f":gray[3:2 · 1200 × 800 px · assets/guia1/{arquivo}]"
         )

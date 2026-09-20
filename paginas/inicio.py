@@ -27,10 +27,10 @@ if st.button("Tarja preta esconde mesmo?", use_container_width=True):
 # Estas duas ainda não têm guia, mas têm resposta. Mostrar a resposta na tela
 # é melhor do que um aviso que some: a pessoa veio com uma dúvida concreta.
 if st.button("Minha foto mostra onde moro?", use_container_width=True):
-    st.session_state["busca"] = "foto mostra onde eu moro"
+    st.session_state["busca"] = "foto localizacao endereco"
 
 if st.button("Minha senha vazou?", use_container_width=True):
-    st.session_state["busca"] = "minha senha vazou"
+    st.session_state["busca"] = "senha vazou"
 
 termo = st.text_input(
     "Qual é a sua dúvida?",
@@ -52,7 +52,7 @@ if termo:
                         icon=":material/arrow_forward:",
                     )
                 elif item["guia"] in ("fotos", "senhas"):
-                    st.badge("guia em elaboração", color="yellow")
+                    st.badge("guia completo em breve", color="yellow")
     else:
         st.info(
             "Ainda não temos resposta pronta para isso. Pergunte no nosso canal de "
@@ -86,7 +86,6 @@ with st.container(border=True, key="em-elaboracao-1"):
         "Toda foto de celular guarda o lugar onde foi tirada. Como ver isso e "
         "apagar antes de postar."
     )
-    st.caption("A ferramenta já está disponível.")
 
 with st.container(border=True, key="em-elaboracao-2"):
     st.badge("em elaboração", color="yellow")
@@ -95,4 +94,3 @@ with st.container(border=True, key="em-elaboracao-2"):
         "Vazamento não é culpa sua: acontece dentro das empresas. Como descobrir "
         "e o que trocar primeiro."
     )
-    st.caption("A ferramenta já está disponível.")
