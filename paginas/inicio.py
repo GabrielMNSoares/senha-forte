@@ -1,9 +1,11 @@
 import streamlit as st
 
 import estilo
+import metricas
 from conteudo import buscar
 
 estilo.aplicar()
+metricas.registrar_visita()
 
 st.title("Como proteger seus dados de golpistas na internet")
 st.markdown(
@@ -18,10 +20,12 @@ st.markdown(
 st.header("Qual é a sua dúvida?")
 
 if st.button("Mandei meu RG. E agora?", use_container_width=True):
+    metricas.registrar_evento("atalho", "mandei meu rg")
     st.session_state["abrir_emergencia"] = True
     st.switch_page("paginas/guia.py")
 
 if st.button("Tarja preta esconde mesmo?", use_container_width=True):
+    metricas.registrar_evento("atalho", "tarja preta")
     st.switch_page("paginas/guia.py")
 
 # Estas duas ainda não têm guia, mas têm resposta. Mostrar a resposta na tela
@@ -41,6 +45,12 @@ termo = st.text_input(
 
 if termo:
     resultados = buscar(termo)
+    # registra uma vez por termo, não a cada tecla digitada
+    if st.session_state.get("_ultimo_termo") != termo:
+        st.session_state["_ultimo_termo"] = termo
+        metricas.registrar_evento(
+            "busca" if resultados else "busca_sem_resposta", termo
+        )
     if resultados:
         for i, item in enumerate(resultados):
             with st.expander(item["p"], expanded=(i == 0)):

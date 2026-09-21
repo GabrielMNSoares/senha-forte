@@ -1,9 +1,14 @@
 import streamlit as st
 
 import estilo
+import metricas
 from estilo import espaco, espaco_imagem
 
 estilo.aplicar()
+
+if not st.session_state.get("_visto_guia3"):
+    st.session_state["_visto_guia3"] = True
+    metricas.registrar_evento("guia_aberto", "senhas")
 
 st.page_link(
     "paginas/inicio.py",
@@ -152,11 +157,11 @@ st.markdown("**Esta página te ajudou?**")
 col_sim, col_nao, _ = st.columns([1, 1, 3])
 with col_sim:
     if st.button("👍 Sim", use_container_width=True):
-        # registrar_evento("guia3_util")
+        metricas.registrar_evento("voto_util", "senhas")
         st.session_state["guia3_fb"] = "sim"
 with col_nao:
     if st.button("👎 Não", use_container_width=True):
-        # registrar_evento("guia3_nao_util")
+        metricas.registrar_evento("voto_nao_util", "senhas")
         st.session_state["guia3_fb"] = "nao"
 
 if st.session_state.get("guia3_fb") == "sim":

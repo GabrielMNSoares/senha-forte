@@ -23,4 +23,8 @@ guia_senhas = st.Page(
     url_path="senhas",
 )
 
-st.navigation([inicio, guia, guia_fotos, guia_senhas], position="hidden").run()
+painel = st.Page("paginas/painel.py", title="Painel de uso", url_path="painel")
+
+st.navigation(
+    [inicio, guia, guia_fotos, guia_senhas, painel], position="hidden"
+).run()

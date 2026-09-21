@@ -48,3 +48,17 @@ Ainda não há nenhuma. O dicionário IMAGENS em `estilo.py` tem `"guia2"` e
 `"guia3"` vazios de propósito: guia sem imagem cadastrada simplesmente não
 mostra espaço reservado. Para acrescentar, basta preencher o dicionário e
 colocar o arquivo em `assets/guia2/` ou `assets/guia3/`.
+
+## Métricas
+
+- `metricas.py` — grava eventos num SQLite local (`dados/metricas.db`, fora do
+  Git). Eventos: `visita`, `busca`, `busca_sem_resposta`, `atalho`,
+  `guia_aberto`, `voto_util`, `voto_nao_util`.
+- `paginas/painel.py` — o painel, em `/painel`. Não aparece em menu nenhum do
+  site, mas quem souber o endereço acessa.
+- Antes de gravar, o texto das buscas passa por `limpar()`: sequências longas
+  de dígitos e endereços de e-mail viram marcador.
+- A origem da visita vem de `?origem=` no endereço (ex.: `?origem=wpp1`) e
+  identifica o canal, nunca a pessoa.
+
+Para zerar os números antes de uma coleta de verdade: `rm -rf dados/`.
