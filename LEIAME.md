@@ -18,8 +18,10 @@ em expander, e o app quebra com AttributeError.
 - `conteudo.py` — perguntas frequentes e a busca. **É aqui que se edita o
   conteúdo**; as páginas não têm texto solto de FAQ.
 - `paginas/inicio.py` — gancho, busca e os três cartões de guia.
-- `paginas/guia.py` — o guia de documentos.
-- `assets/guia1/` — as seis imagens. Enquanto não existirem, aparece o espaço
+- `paginas/guia.py` — guia 1, documentos.
+- `paginas/guia_fotos.py` — guia 2, fotos e localização.
+- `paginas/guia_senhas.py` — guia 3, senhas e vazamentos.
+- `assets/guia1/` — as quatro imagens do guia 1. Enquanto não existirem, aparece o espaço
   reservado tracejado; assim que o arquivo entrar com o nome certo, a imagem
   aparece sozinha, sem mexer no código.
 
@@ -39,3 +41,10 @@ grupo.
 
 - `LINK_DOCUMENTOS` em `paginas/guia.py`: trocar pela âncora/URL real do módulo.
 - `registrar_evento()` em `paginas/guia.py`: ligar quando o `metricas.py` existir.
+
+## Imagens dos guias 2 e 3
+
+Ainda não há nenhuma. O dicionário IMAGENS em `estilo.py` tem `"guia2"` e
+`"guia3"` vazios de propósito: guia sem imagem cadastrada simplesmente não
+mostra espaço reservado. Para acrescentar, basta preencher o dicionário e
+colocar o arquivo em `assets/guia2/` ou `assets/guia3/`.

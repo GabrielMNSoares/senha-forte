@@ -98,8 +98,8 @@ FAQ = [
         "r": (
             "Pode mostrar. Fotos tiradas pelo celular costumam guardar, escondido no "
             "arquivo, o lugar exato onde foram feitas. Quem recebe consegue ver no mapa. "
-            "O guia completo sobre isso está sendo escrito. Enquanto isso, vale a regra "
-            "simples: não poste foto tirada dentro de casa em anúncio de venda."
+            "O jeito mais simples de evitar: em vez da foto, mande um print dela — "
+            "print não carrega localização."
         ),
         "tags": "foto localizacao gps endereco casa mapa marketplace vender anuncio filho crianca",
         "guia": "fotos",
@@ -107,12 +107,60 @@ FAQ = [
     {
         "p": "Como saber se minha senha vazou?",
         "r": (
-            "O guia completo sobre isso está sendo escrito. Enquanto isso, valem duas "
-            "regras: a senha do e-mail tem que ser diferente de todas as outras, porque "
-            "é por ele que se recupera o resto; e senha repetida em vários sites "
-            "transforma um vazamento em vários."
+            "O próprio navegador avisa: no Chrome, em Configurações, há uma verificação "
+            "que aponta quais senhas salvas apareceram em vazamento. E nunca digite sua "
+            "senha num site que promete “checar se vazou”."
         ),
         "tags": "senha vazou vazamento seguranca trocar email banco hackeado invadiram",
+        "guia": "senhas",
+    },
+    {
+        "p": "Como tiro a localização de uma foto antes de mandar?",
+        "r": (
+            "O jeito mais simples: abra a foto em tela cheia, tire um print e mande o "
+            "print. Print é uma imagem nova da tela e não carrega a localização do "
+            "original. Dá para remover no Google Fotos ou no app Fotos do iPhone "
+            "também, pelo botão de informações."
+        ),
+        "tags": "tirar remover localizacao gps foto antes de mandar print captura tela limpar",
+        "guia": "fotos",
+    },
+    {
+        "p": "Mandar foto como documento no WhatsApp é melhor?",
+        "r": (
+            "Ao contrário: enviar “como documento” manda o arquivo original, com tudo o "
+            "que estava escondido dentro dele. Enviar como foto mesmo é mais seguro."
+        ),
+        "tags": "documento arquivo whatsapp enviar foto original qualidade metadados",
+        "guia": "fotos",
+    },
+    {
+        "p": "Qual senha eu troco primeiro?",
+        "r": (
+            "A do e-mail, sempre. É por ele que se recupera a senha de todo o resto — "
+            "se o e-mail cai, o banco e as redes caem junto."
+        ),
+        "tags": "trocar senha primeiro ordem email banco rede social prioridade",
+        "guia": "senhas",
+    },
+    {
+        "p": "Posso anotar minhas senhas num caderno?",
+        "r": (
+            "Pode, e é melhor do que repetir a mesma senha em tudo. Guarde o caderno em "
+            "casa. O risco de alguém entrar para ler o caderno é bem menor que o de um "
+            "vazamento na internet."
+        ),
+        "tags": "anotar caderno papel guardar senha decorar esquecer lembrar gerenciador",
+        "guia": "senhas",
+    },
+    {
+        "p": "O que é verificação em duas etapas?",
+        "r": (
+            "É o código que chega no seu celular na hora de entrar numa conta. Com ela "
+            "ligada, mesmo que descubram sua senha não conseguem entrar sem o aparelho. "
+            "É a proteção que mais vale a pena ligar."
+        ),
+        "tags": "verificacao duas etapas dois fatores codigo sms autenticacao 2fa proteger conta",
         "guia": "senhas",
     },
 ]

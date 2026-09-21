@@ -45,14 +45,17 @@ if termo:
         for i, item in enumerate(resultados):
             with st.expander(item["p"], expanded=(i == 0)):
                 st.markdown(item["r"])
-                if item["guia"] == "documentos":
+                destino = {
+                    "documentos": "paginas/guia.py",
+                    "fotos": "paginas/guia_fotos.py",
+                    "senhas": "paginas/guia_senhas.py",
+                }.get(item["guia"])
+                if destino:
                     st.page_link(
-                        "paginas/guia.py",
+                        destino,
                         label="Ler o guia completo",
                         icon=":material/arrow_forward:",
                     )
-                elif item["guia"] in ("fotos", "senhas"):
-                    st.badge("guia completo em breve", color="yellow")
     else:
         st.info(
             "Ainda não temos resposta pronta para isso. Pergunte no nosso canal de "
@@ -79,18 +82,30 @@ with st.container(border=True, key="guia-pronto"):
         "e como esconder o que não foi pedido."
     )
 
-with st.container(border=True, key="em-elaboracao-1"):
-    st.badge("em elaboração", color="yellow")
-    st.subheader("A foto que mostra onde você mora")
+with st.container(border=True, key="guia-fotos"):
+    st.badge("Leitura de 3 minutos", color="primary")
+    st.page_link(
+        "paginas/guia_fotos.py",
+        label="A foto sabe onde você estava",
+        icon=":material/arrow_forward:",
+        icon_position="right",
+        use_container_width=True,
+    )
     st.markdown(
         "Toda foto de celular guarda o lugar onde foi tirada. Como ver isso e "
         "apagar antes de postar."
     )
 
-with st.container(border=True, key="em-elaboracao-2"):
-    st.badge("em elaboração", color="yellow")
-    st.subheader("Sua senha provavelmente já vazou")
+with st.container(border=True, key="guia-senhas"):
+    st.badge("Leitura de 3 minutos", color="primary")
+    st.page_link(
+        "paginas/guia_senhas.py",
+        label="Sua senha provavelmente já vazou",
+        icon=":material/arrow_forward:",
+        icon_position="right",
+        use_container_width=True,
+    )
     st.markdown(
-        "Vazamento não é culpa sua: acontece dentro das empresas. Como descobrir "
-        "e o que trocar primeiro."
+        "Vazamento não é culpa sua: acontece dentro das empresas. Como "
+        "descobrir e o que trocar primeiro."
     )
