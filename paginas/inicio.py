@@ -67,8 +67,8 @@ if termo:
                     )
     else:
         st.info(
-            "Ainda não temos resposta pronta para isso. Pergunte no nosso canal de "
-            "atendimento — e nunca envie documentos, fotos ou senhas por mensagem.",
+            "Ainda não temos resposta pronta para isso. Anotamos a dúvida — sem nenhum dado seu — "
+            "para escrever as próximas respostas. E nunca envie documentos, fotos ou senhas por mensagem.",
             icon=":material/chat:",
         )
 

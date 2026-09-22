@@ -21,6 +21,9 @@ yellowTextColor = "#4D3500"
 greenColor = "#0F5B5E"
 greenBackgroundColor = "#DCEDEA"
 greenTextColor = "#0A4548"
+blueColor = "#0F5B5E"
+blueBackgroundColor = "#DCEDEA"
+blueTextColor = "#0A4548"
 
 [client]
 toolbarMode = "minimal"
