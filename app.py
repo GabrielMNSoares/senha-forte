@@ -1,5 +1,7 @@
 import streamlit as st
 
+import metricas
+
 st.set_page_config(
     page_title="Como proteger seus dados de golpistas na internet",
     layout="centered",
@@ -25,6 +27,14 @@ guia_senhas = st.Page(
 
 painel = st.Page("paginas/painel.py", title="Painel de uso", url_path="painel")
 
-st.navigation(
+pagina = st.navigation(
     [inicio, guia, guia_fotos, guia_senhas, painel], position="hidden"
-).run()
+)
+
+# A visita conta em qualquer página por onde a pessoa entre — inclusive um
+# guia aberto direto por link do WhatsApp. Uma vez por sessão. O painel fica
+# de fora para que consultar os números não altere os números.
+if pagina.url_path != "painel":
+    metricas.registrar_visita()
+
+pagina.run()

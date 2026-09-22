@@ -5,7 +5,6 @@ import metricas
 from conteudo import buscar
 
 estilo.aplicar()
-metricas.registrar_visita()
 
 st.title("Como proteger seus dados de golpistas na internet")
 st.markdown(

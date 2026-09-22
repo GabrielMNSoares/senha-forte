@@ -22,6 +22,7 @@ st.caption(
 visitas = metricas.contar("visita")
 buscas = metricas.contar("busca") + metricas.contar("busca_sem_resposta")
 guias = metricas.contar("guia_aberto")
+leram = metricas.contar("leu_guia")
 util = metricas.contar("voto_util")
 nao_util = metricas.contar("voto_nao_util")
 
@@ -31,14 +32,19 @@ st.header("O funil")
 col1, col2, col3 = st.columns(3)
 col1.metric("Visitas", visitas)
 col2.metric("Buscas feitas", buscas)
-col3.metric("Guias abertos", guias)
+col3.metric("Leram um guia", leram)
 
 if visitas:
-    taxa = round(100 * guias / visitas)
+    taxa = round(100 * leram / visitas)
     st.markdown(
-        f"**{taxa}%** das visitas chegaram a abrir um guia. "
+        f"**{taxa}%** das visitas leram pelo menos um guia. "
         "É a medida mais direta de que o site cumpre o que promete."
     )
+    if leram:
+        st.caption(
+            f"Foram {guias} aberturas de guia no total — em média "
+            f"{guias / leram:.1f} guia(s) por visita que leu algum."
+        )
 else:
     st.info("Ainda não há visitas registradas. Use o site e volte aqui.")
 

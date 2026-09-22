@@ -6,6 +6,11 @@ from estilo import espaco, espaco_imagem
 
 estilo.aplicar()
 
+# "guia_aberto" conta cada guia; "leu_guia" conta a sessão uma vez só,
+# para a taxa do funil nunca passar de 100%.
+if not st.session_state.get("_leu_algum_guia"):
+    st.session_state["_leu_algum_guia"] = True
+    metricas.registrar_evento("leu_guia")
 if not st.session_state.get("_visto_guia3"):
     st.session_state["_visto_guia3"] = True
     metricas.registrar_evento("guia_aberto", "senhas")

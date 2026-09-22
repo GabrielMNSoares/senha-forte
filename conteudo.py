@@ -5,6 +5,8 @@ WhatsApp, só este arquivo precisa ser editado. Cada pergunta acrescentada aqui
 é evidência de uso real para o critério de validação.
 """
 
+import math
+import re
 import unicodedata
 
 # p     — a pergunta como a pessoa faria
@@ -172,22 +174,74 @@ def normalizar(texto: str) -> str:
     return "".join(ch for ch in texto if unicodedata.category(ch) != "Mn")
 
 
+# Palavras que aparecem em quase toda pergunta e não dizem nada sobre o assunto.
+PALAVRAS_VAZIAS = {
+    "a", "o", "as", "os", "um", "uma", "de", "da", "do", "das", "dos", "e", "em",
+    "no", "na", "nos", "nas", "por", "para", "pra", "com", "sem", "se", "que",
+    "eu", "me", "mim", "meu", "minha", "meus", "minhas", "seu", "sua", "voce",
+    "ja", "nao", "sim", "foi", "tem", "ter", "ser", "esta", "isso", "esse",
+    "essa", "como", "onde", "quando", "qual", "quais", "porque", "mesmo", "mais",
+    "muito", "agora", "ai", "la", "ta",
+}
+
+
+def _palavras(texto: str) -> list:
+    """Quebra em palavras de verdade — sem pontuação, sem pedaços de palavra."""
+    return [p for p in re.split(r"[^a-z0-9]+", normalizar(texto)) if p]
+
+
+def _casa(consulta: str, palavras_alvo: set) -> bool:
+    """A palavra buscada aparece no texto?
+
+    Casamento por palavra inteira, tolerando só a terminação: "senha" encontra
+    "senhas", "preta" encontra "preto". Palavras curtas (como "rg")
+    só casam por igualdade, para não achar "rg" dentro de "emergencia".
+    """
+    if consulta in palavras_alvo:
+        return True
+    if len(consulta) < 4:
+        return False
+    for alvo in palavras_alvo:
+        if len(alvo) < 4:
+            continue
+        # tamanho do começo em comum: "preta"/"preto" -> 4, "senha"/"senhas" -> 5
+        comum = 0
+        for a, b in zip(consulta, alvo):
+            if a != b:
+                break
+            comum += 1
+        # casa se só a terminação muda (gênero, número, conjugação)
+        if comum >= 4 and comum >= min(len(consulta), len(alvo)) - 1:
+            return True
+    return False
+
+
 def buscar(termo: str) -> list:
-    """Busca por palavras soltas. Ordena por quantidade de palavras encontradas.
+    """Busca por palavras e devolve as perguntas em ordem de relevância.
+
+    Exige mais de uma palavra em comum quando a pessoa escreve mais de uma:
+    "clonaram meu whatsapp" não pode ser respondido só porque a palavra
+    "whatsapp" aparece numa pergunta sobre RG. Quando nada casa bem, é melhor
+    não responder — a busca vai para o painel como lacuna a preencher.
 
     É busca em texto, não interpretação: toda resposta exibida foi escrita e
-    revisada pela equipe, então nunca inventa orientação sobre um assunto em
-    que errar tem consequência.
+    revisada pela equipe, então nunca inventa orientação.
     """
-    palavras = [p for p in normalizar(termo).split() if len(p) > 2]
-    if not palavras:
+    # números soltos (pedaços de CPF, telefone) não são assunto da pergunta
+    consulta = [
+        p for p in _palavras(termo)
+        if p not in PALAVRAS_VAZIAS and not p.isdigit()
+    ]
+    if not consulta:
         return []
+
+    exigido = 1 if len(consulta) == 1 else max(2, math.ceil(len(consulta) / 2))
 
     achados = []
     for item in FAQ:
-        alvo = normalizar(f"{item['p']} {item['r']} {item['tags']}")
-        pontos = sum(1 for p in palavras if p in alvo)
-        if pontos:
+        alvo = set(_palavras(f"{item['p']} {item['r']} {item['tags']}"))
+        pontos = sum(1 for p in consulta if _casa(p, alvo))
+        if pontos >= exigido:
             achados.append((pontos, item))
 
     achados.sort(key=lambda par: par[0], reverse=True)
