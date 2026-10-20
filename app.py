@@ -25,10 +25,12 @@ guia_senhas = st.Page(
     url_path="senhas",
 )
 
+sobre = st.Page("paginas/sobre.py", title="Sobre o Senha Forte", url_path="sobre")
+
 painel = st.Page("paginas/painel.py", title="Painel de uso", url_path="painel")
 
 pagina = st.navigation(
-    [inicio, guia, guia_fotos, guia_senhas, painel], position="hidden"
+    [inicio, guia, guia_fotos, guia_senhas, sobre, painel], position="hidden"
 )
 
 # A visita conta em qualquer página por onde a pessoa entre — inclusive um

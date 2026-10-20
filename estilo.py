@@ -136,3 +136,25 @@ def espaco_imagem(n: int, descricao: str = "", guia: str = "guia1"):
             f"**IMAGEM {n} DE {len(imagens)}**  \n{descricao or alt}  \n"
             f":gray[3:2 · 1200 × 800 px · assets/{guia}/{arquivo}]"
         )
+
+
+def rodape():
+    """Rodapé igual em todas as páginas."""
+    espaco(32)
+    st.divider()
+    st.markdown(
+        ":primary[**SENHA FORTE**]  \n"
+        "Guias curtos sobre como proteger seus dados na internet."
+    )
+    col1, col2 = st.columns(2)
+    with col1:
+        st.page_link("paginas/inicio.py", label="Início")
+        st.page_link("paginas/guia.py", label="Documentos")
+    with col2:
+        st.page_link("paginas/guia_fotos.py", label="Fotos")
+        st.page_link("paginas/guia_senhas.py", label="Senhas")
+    st.page_link("paginas/sobre.py", label="Sobre o projeto")
+    st.caption(
+        "Projeto escolar · Turma 1CDD01 · 2026 — Este site não pede cadastro "
+        "e não recebe arquivos."
+    )

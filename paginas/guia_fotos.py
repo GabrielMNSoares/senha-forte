@@ -174,3 +174,26 @@ if st.session_state.get("guia2_fb") == "sim":
     st.caption("Obrigado! Isso ajuda a melhorar o material.")
 elif st.session_state.get("guia2_fb") == "nao":
     st.caption("Obrigado pelo retorno — vamos reescrever os trechos confusos.")
+
+
+# leia-tambem
+espaco(32)
+st.header("Leia também")
+with st.container(border=True):
+    st.page_link(
+        "paginas/guia.py",
+        label="Antes de mandar seus documentos",
+        icon=":material/arrow_forward:",
+        icon_position="right",
+        use_container_width=True,
+    )
+with st.container(border=True):
+    st.page_link(
+        "paginas/guia_senhas.py",
+        label="Sua senha provavelmente já vazou",
+        icon=":material/arrow_forward:",
+        icon_position="right",
+        use_container_width=True,
+    )
+
+estilo.rodape()

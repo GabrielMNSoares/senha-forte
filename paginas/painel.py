@@ -125,3 +125,5 @@ with st.expander("Todos os eventos registrados"):
         st.table({"evento": [n for n, _ in linhas], "total": [q for _, q in linhas]})
     else:
         st.caption("Nada registrado ainda.")
+
+estilo.rodape()

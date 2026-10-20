@@ -124,3 +124,5 @@ with st.container(border=True, key="guia-senhas"):
         "Vazamento não é culpa sua: acontece dentro das empresas. Como "
         "descobrir e o que trocar primeiro."
     )
+
+estilo.rodape()
