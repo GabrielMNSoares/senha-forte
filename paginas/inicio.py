@@ -6,10 +6,16 @@ from conteudo import buscar
 
 estilo.aplicar()
 
-st.title("Como proteger seus dados de golpistas na internet")
 st.markdown(
-    "Guias curtos, em português claro, sobre o que fazer antes de enviar "
-    "documento, foto ou senha pela internet."
+    """
+    <div style="text-align:center; margin-bottom:8px">
+      <p style="color:#0F5B5E; font-weight:700; letter-spacing:3px; margin:0 0 4px 0">PROJETO</p>
+      <h1 style="color:#0F5B5E; font-size:clamp(2.4rem, 11vw, 3.4rem); line-height:1.1; margin:0; padding:0">Senha Forte</h1>
+      <h3 style="margin:12px 0 0 0; padding:0">Como proteger seus dados de golpistas na internet</h3>
+      <p style="margin:12px 0 0 0">Guias curtos, em português claro, sobre o que fazer antes de enviar documento, foto ou senha pela internet.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 # ---------------------------------------------------------------------------
