@@ -72,7 +72,7 @@ st.header("Quem faz")
 EQUIPE = [
     ("Gabriel Marcelino", "Criação do site"),
     ("Arthur Dias", "Pesquisa geral e desenvolvimento do código"),
-    ("Murilo Mendes", "Canal de atendimento e desenvolvimento do código"),
+    ("Murilo Mendes", "Desenvolvimento do código e painel de dúvidas"),
     ("Brenno Barbosa", "Pesquisa sobre a LGPD e sobre golpes"),
     ("Felipe Peixoto", "Pesquisa sobre as formas de golpe"),
     ("Enzo Canuto", "Referências bibliográficas e normalização"),

@@ -1,7 +1,7 @@
 """Conteúdo das perguntas frequentes e a busca da tela inicial.
 
-Separado das páginas de propósito: quando chegarem dúvidas reais pelo canal do
-WhatsApp, só este arquivo precisa ser editado. Cada pergunta acrescentada aqui
+Separado das páginas de propósito: quando chegarem dúvidas reais, só este
+arquivo precisa ser editado. Cada pergunta acrescentada aqui
 é evidência de uso real para o critério de validação.
 """
 
@@ -235,7 +235,7 @@ def buscar(termo: str) -> list:
     if not consulta:
         return []
 
-    exigido = 1 if len(consulta) == 1 else max(2, math.ceil(len(consulta) / 2))
+    exigido = 1 if len(consulta) == 1 else 2
 
     achados = []
     for item in FAQ:
